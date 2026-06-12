@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "lightskyblue", "id": "MSTRG.12662.2", "label": "MSTRG.12662.2", "shape": "dot", "title": "MSTRG.12662.2\ntranscript_type: codificante\nlength_nt: 1263"}, {"color": "lightskyblue", "id": "MSTRG.28398.3", "label": "MSTRG.28398.3", "shape": "dot", "title": "MSTRG.28398.3\ntranscript_type: codificante\nlength_nt: 1513"}, {"color": "lightskyblue", "id": "MSTRG.28946.2", "label": "MSTRG.28946.2", "shape": "dot", "title": "MSTRG.28946.2\ntranscript_type: codificante\nlength_nt: 974"}, {"color": "lightskyblue", "id": "MSTRG.29529.3", "label": "MSTRG.29529.3", "shape": "dot", "title": "MSTRG.29529.3\ntranscript_type: codificante\nlength_nt: 1960"}, {"color": "lightskyblue", "id": "MSTRG.30511.1", "label": "MSTRG.30511.1", "shape": "dot", "title": "MSTRG.30511.1\ntranscript_type: ARNlnc\nlength_nt: 511"}, {"color": "lightskyblue", "id": "MSTRG.38996.1", "label": "MSTRG.38996.1", "shape": "dot", "title": "MSTRG.38996.1\ntranscript_type: codificante\nlength_nt: 1197"}, {"color": "lightskyblue", "id": "g158747.t1", "label": "g158747.t1", "shape": "dot", "title": "g158747.t1\ntranscript_type: codificante\nlength_nt: 1235"}, {"color": "lightskyblue", "id": "g159316.t1", "label": "g159316.t1", "shape": "dot", "title": "g159316.t1\ntranscript_type: codificante\nlength_nt: 1235"}, {"color": "lightskyblue", "id": "g209463.t1", "label": "g209463.t1", "shape": "dot", "title": "g209463.t1\ntranscript_type: codificante\nlength_nt: 728"}, {"color": "lightskyblue", "id": "g70999.t1", "label": "g70999.t1", "shape": "dot", "title": "g70999.t1\ntranscript_type: codificante\nlength_nt: 4949"}]);
+                  edges = new vis.DataSet([{"from": "MSTRG.28946.2", "to": "MSTRG.29529.3", "weight": 0.22761835467177016}, {"from": "MSTRG.38996.1", "to": "MSTRG.29529.3", "weight": 0.2238920060137079}, {"from": "MSTRG.28946.2", "to": "MSTRG.38996.1", "weight": 0.20778128939730567}, {"from": "g158747.t1", "to": "g159316.t1", "weight": 0.17186368740148464}, {"from": "MSTRG.30511.1", "to": "g209463.t1", "weight": 0.1486378621559006}, {"from": "g70999.t1", "to": "MSTRG.30511.1", "weight": 0.14675275020444775}, {"from": "MSTRG.30511.1", "to": "MSTRG.28398.3", "weight": 0.14174387346756237}, {"from": "MSTRG.12662.2", "to": "g158747.t1", "weight": 0.13558812202729492}, {"from": "MSTRG.12662.2", "to": "g159316.t1", "weight": 0.13558812202729492}, {"from": "MSTRG.28946.2", "to": "MSTRG.30511.1", "weight": 0.13041447648913812}, {"from": "MSTRG.28946.2", "to": "g209463.t1", "weight": 0.12913404897168043}, {"from": "g70999.t1", "to": "MSTRG.28398.3", "weight": 0.12689754876191517}, {"from": "MSTRG.28398.3", "to": "MSTRG.29529.3", "weight": 0.12604782653728688}, {"from": "g70999.t1", "to": "MSTRG.38996.1", "weight": 0.12454948899452432}, {"from": "g209463.t1", "to": "MSTRG.29529.3", "weight": 0.1233333034251014}, {"from": "MSTRG.38996.1", "to": "g209463.t1", "weight": 0.1233320332161865}, {"from": "g70999.t1", "to": "MSTRG.28946.2", "weight": 0.11844069274237766}, {"from": "MSTRG.30511.1", "to": "MSTRG.29529.3", "weight": 0.11797753857233163}, {"from": "MSTRG.12662.2", "to": "MSTRG.38996.1", "weight": 0.1174407356993004}, {"from": "MSTRG.28946.2", "to": "MSTRG.28398.3", "weight": 0.11703942849958199}, {"from": "MSTRG.12662.2", "to": "MSTRG.30511.1", "weight": 0.11581335052495689}, {"from": "g70999.t1", "to": "MSTRG.29529.3", "weight": 0.11018773468755248}, {"from": "MSTRG.12662.2", "to": "g70999.t1", "weight": 0.10505539565846259}, {"from": "MSTRG.12662.2", "to": "MSTRG.28946.2", "weight": 0.10431996810059899}, {"from": "MSTRG.12662.2", "to": "MSTRG.28398.3", "weight": 0.10258478548177981}, {"from": "MSTRG.30511.1", "to": "MSTRG.38996.1", "weight": 0.09486384896199575}, {"from": "MSTRG.28398.3", "to": "g209463.t1", "weight": 0.090791127632834}, {"from": "g70999.t1", "to": "g158747.t1", "weight": 0.08171795602362864}, {"from": "g70999.t1", "to": "g159316.t1", "weight": 0.08171795602362864}, {"from": "MSTRG.38996.1", "to": "g158747.t1", "weight": 0.07302706664780695}, {"from": "MSTRG.38996.1", "to": "g159316.t1", "weight": 0.07302706664780695}, {"from": "MSTRG.28946.2", "to": "g158747.t1", "weight": 0.06854864742740098}, {"from": "MSTRG.30511.1", "to": "g159316.t1", "weight": 0.06380234423800188}, {"from": "g158747.t1", "to": "MSTRG.29529.3", "weight": 0.05573292325901715}, {"from": "g159316.t1", "to": "MSTRG.29529.3", "weight": 0.05573292325901715}, {"from": "MSTRG.28398.3", "to": "g158747.t1", "weight": 0.05240431801165273}, {"from": "MSTRG.28398.3", "to": "g159316.t1", "weight": 0.05240431801165273}, {"from": "MSTRG.12662.2", "to": "g209463.t1", "weight": 0.05105235542584207}, {"from": "g159316.t1", "to": "g209463.t1", "weight": 0.05073640698077183}, {"from": "g158747.t1", "to": "g209463.t1", "weight": 0.05073640698077183}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
